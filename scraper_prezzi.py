@@ -12,6 +12,7 @@ Uso:
   python scraper_prezzi.py                  # aggiorna tutti i prezzi
   python scraper_prezzi.py --solo "AIO 240 mm"   # prova un solo prodotto
   python scraper_prezzi.py --solo-html      # rimette prezzi.json dentro index.html senza scaricare nulla
+  python scraper_prezzi.py --browser        # usa un vero browser (Playwright): serve se idealo blocca le richieste semplici
 
 Se idealo blocca le richieste dal tuo PC, usa scraper_browser.js (vedi LEGGIMI.md).
 """
@@ -126,12 +127,33 @@ def scrivi_html(dati, html_path: Path):
     print(f"✓ Prezzi scritti dentro {html_path.name}")
 
 
+def scarica_con_browser():
+    """Apre idealo.it in Chromium (Playwright) ed esegue scraper_browser.js dentro la pagina."""
+    from playwright.sync_api import sync_playwright
+
+    js = (QUI / "scraper_browser.js").read_text(encoding="utf-8")
+    inizio = js.index("(async(RITORNA)=>{") + 1
+    fine = js.rindex("})(false);") + 1
+    funzione = js[inizio:fine]
+    with sync_playwright() as p:
+        b = p.chromium.launch(headless=True)
+        ctx = b.new_context(locale="it-IT", user_agent=HEADERS["User-Agent"], viewport={"width": 1366, "height": 900})
+        pg = ctx.new_page()
+        r = pg.goto("https://www.idealo.it/", wait_until="domcontentloaded", timeout=60000)
+        print(f"idealo.it ha risposto {r.status if r else '?'}")
+        pg.wait_for_timeout(3000)
+        dati = pg.evaluate(funzione, True)
+        b.close()
+    return dati.get("prezzi", {})
+
+
 def main():
     ap = argparse.ArgumentParser(description="Aggiorna i prezzi della pagina da idealo.it")
     ap.add_argument("--prodotti", default=QUI / "prodotti.json", type=Path)
     ap.add_argument("--out", default=QUI / "prezzi.json", type=Path)
     ap.add_argument("--html", default=QUI / "index.html", type=Path)
     ap.add_argument("--solo", help="aggiorna solo questo prodotto (nome come nella pagina)")
+    ap.add_argument("--browser", action="store_true", help="usa Chromium con Playwright invece delle richieste semplici")
     ap.add_argument("--solo-html", action="store_true", help="copia prezzi.json dentro la pagina e basta")
     a = ap.parse_args()
 
@@ -140,6 +162,18 @@ def main():
         vecchi = json.loads(a.out.read_text(encoding="utf-8"))
     if a.solo_html:
         scrivi_html(vecchi, a.html)
+        return
+
+    if a.browser:
+        nuovi = scarica_con_browser()
+        prezzi = dict(vecchi.get("prezzi", {}))
+        prezzi.update(nuovi)
+        print(f"\n✓ {len(nuovi)} prezzi aggiornati con il browser")
+        if len(nuovi) < 20:
+            sys.exit("Troppi pochi prezzi trovati: probabilmente idealo ha bloccato il browser. Non salvo niente.")
+        dati = {"aggiornato": dt.date.today().isoformat(), "fonte": "idealo.it", "prezzi": prezzi}
+        a.out.write_text(json.dumps(dati, ensure_ascii=False, indent=1), encoding="utf-8")
+        scrivi_html(dati, a.html)
         return
 
     import requests
