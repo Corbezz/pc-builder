@@ -31,13 +31,11 @@ quelle con `-` davanti escludono il risultato (es. `-b760m`).
 Se nel progetto Supabase hai già dei prezzi, quelli reali dello scraper hanno la precedenza.
 
 ## Aggiornamento automatico
-La pagina, quando è online, legge `prezzi.json` ogni volta che si apre: basta che quel file venga aggiornato e i prezzi cambiano da soli, senza toccare il codice.
+Il sito è su GitHub Pages e legge `prezzi.json` ogni volta che si apre.
+idealo blocca i server di GitHub, quindi l'aggiornamento gira dal tuo PC:
+ogni giorno alle 9:00 l'Utilità di pianificazione lancia `aggiorna_prezzi.bat`, che prende i prezzi
+con un browser (Playwright), li salva e li carica su GitHub. Il PC deve essere acceso.
+Il risultato di ogni giro è in `aggiornamento.log`.
 
-**Opzione A: GitHub (consigliata, non serve il PC acceso)**
-1. Crea un repository su GitHub e caricaci tutti questi file, compresa la cartella `.github`.
-2. Settings → Pages → "Deploy from a branch" → `main`. Il sito sarà su `https://TUONOME.github.io/NOMEREPO/`.
-3. Ogni mattina GitHub lancia lo scraper, salva i prezzi nuovi e il sito si aggiorna da solo.
-   Puoi lanciarlo anche a mano da Actions → "Aggiorna prezzi" → Run workflow.
-
-**Opzione B: sul tuo PC Windows**
-Fai doppio clic su `installa_aggiornamento.bat` una volta. Ogni giorno alle 9:00 aggiorna `index.html` e `prezzi.json` (il PC deve essere acceso). Il risultato finisce in `aggiornamento.log`.
+Per installarlo su un altro PC: clona il repository, poi doppio clic su `installa_aggiornamento.bat`.
+Per toglierlo: `schtasks /Delete /TN "PC Builder - aggiorna prezzi" /F`
