@@ -1,0 +1,642 @@
+{
+ "AMD Ryzen 5 5600": {
+  "cerca": "AMD Ryzen 5 5600",
+  "parole": "ryzen 5 5600",
+  "rif": 130
+ },
+ "AMD Ryzen 5 7600": {
+  "cerca": "AMD Ryzen 5 7600",
+  "parole": "ryzen 5 7600",
+  "rif": 220
+ },
+ "AMD Ryzen 7 7800X3D": {
+  "cerca": "AMD Ryzen 7 7800X3D",
+  "parole": "ryzen 7 7800x3d",
+  "rif": 420
+ },
+ "Intel Core i5-13400F": {
+  "cerca": "Intel Core i5-13400F",
+  "parole": "i5 13400f",
+  "rif": 200
+ },
+ "Intel Core i7-14700K": {
+  "cerca": "Intel Core i7-14700K",
+  "parole": "i7 14700k",
+  "rif": 400
+ },
+ "AMD Ryzen 7 5700X3D": {
+  "cerca": "AMD Ryzen 7 5700X3D",
+  "parole": "ryzen 7 5700x3d",
+  "rif": 250
+ },
+ "AMD Ryzen 5 9600X": {
+  "cerca": "AMD Ryzen 5 9600X",
+  "parole": "ryzen 5 9600x",
+  "rif": 270
+ },
+ "AMD Ryzen 7 9700X": {
+  "cerca": "AMD Ryzen 7 9700X",
+  "parole": "ryzen 7 9700x",
+  "rif": 340
+ },
+ "AMD Ryzen 9 7900X": {
+  "cerca": "AMD Ryzen 9 7900X",
+  "parole": "ryzen 9 7900x",
+  "rif": 380
+ },
+ "AMD Ryzen 9 9950X": {
+  "cerca": "AMD Ryzen 9 9950X",
+  "parole": "ryzen 9 9950x",
+  "rif": 600
+ },
+ "Intel Core i3-12100F": {
+  "cerca": "Intel Core i3-12100F",
+  "parole": "i3 12100f",
+  "rif": 100
+ },
+ "Intel Core i5-14600K": {
+  "cerca": "Intel Core i5-14600K",
+  "parole": "i5 14600k",
+  "rif": 320
+ },
+ "Intel Core i9-14900K": {
+  "cerca": "Intel Core i9-14900K",
+  "parole": "i9 14900k",
+  "rif": 520
+ },
+ "AMD Ryzen 5 5500": {
+  "cerca": "AMD Ryzen 5 5500",
+  "parole": "ryzen 5 5500",
+  "rif": 95
+ },
+ "AMD Ryzen 7 5800X3D": {
+  "cerca": "AMD Ryzen 7 5800X3D",
+  "parole": "ryzen 7 5800x3d",
+  "rif": 300
+ },
+ "AMD Ryzen 5 7500F": {
+  "cerca": "AMD Ryzen 5 7500F",
+  "parole": "ryzen 5 7500f",
+  "rif": 170
+ },
+ "AMD Ryzen 7 7700": {
+  "cerca": "AMD Ryzen 7 7700",
+  "parole": "ryzen 7 7700",
+  "rif": 290
+ },
+ "AMD Ryzen 9 7950X3D": {
+  "cerca": "AMD Ryzen 9 7950X3D",
+  "parole": "ryzen 9 7950x3d",
+  "rif": 560
+ },
+ "AMD Ryzen 7 9800X3D": {
+  "cerca": "AMD Ryzen 7 9800X3D",
+  "parole": "ryzen 7 9800x3d",
+  "rif": 480
+ },
+ "Intel Core i5-12400F": {
+  "cerca": "Intel Core i5-12400F",
+  "parole": "i5 12400f",
+  "rif": 130
+ },
+ "Intel Core i5-12600K": {
+  "cerca": "Intel Core i5-12600K",
+  "parole": "i5 12600k",
+  "rif": 190
+ },
+ "Intel Core i7-13700K": {
+  "cerca": "Intel Core i7-13700K",
+  "parole": "i7 13700k",
+  "rif": 330
+ },
+ "Intel Core Ultra 5 245K": {
+  "cerca": "Intel Core Ultra 5 245K",
+  "parole": "ultra 5 245k",
+  "rif": 310
+ },
+ "Intel Core Ultra 7 265K": {
+  "cerca": "Intel Core Ultra 7 265K",
+  "parole": "ultra 7 265k",
+  "rif": 400
+ },
+ "MSI B550 Gaming": {
+  "cerca": "MSI B550 Gaming Plus",
+  "parole": "msi b550 gaming plus",
+  "rif": 120
+ },
+ "Gigabyte B650 Aorus": {
+  "cerca": "Gigabyte B650 Aorus Elite AX",
+  "parole": "b650 aorus elite ax",
+  "rif": 170
+ },
+ "ASUS X670E TUF": {
+  "cerca": "ASUS TUF Gaming X670E-Plus",
+  "parole": "tuf x670e plus",
+  "rif": 320
+ },
+ "MSI B760 Tomahawk": {
+  "cerca": "MSI MAG B760 Tomahawk WiFi",
+  "parole": "b760 tomahawk",
+  "rif": 160
+ },
+ "ASUS Z790 Prime": {
+  "cerca": "ASUS Prime Z790-P",
+  "parole": "prime z790 p",
+  "rif": 260
+ },
+ "ASRock B550M Pro4": {
+  "cerca": "ASRock B550M Pro4",
+  "parole": "b550m pro4",
+  "rif": 95
+ },
+ "MSI B650M Mortar": {
+  "cerca": "MSI MAG B650M Mortar WiFi",
+  "parole": "b650m mortar",
+  "rif": 190
+ },
+ "ASUS ROG Strix B650E-F": {
+  "cerca": "ASUS ROG Strix B650E-F Gaming WiFi",
+  "parole": "strix b650e f",
+  "rif": 260
+ },
+ "Gigabyte H610M (DDR4)": {
+  "cerca": "Gigabyte H610M S2H DDR4",
+  "parole": "h610m ddr4",
+  "rif": 85
+ },
+ "MSI PRO B760-P (DDR4)": {
+  "cerca": "MSI PRO B760-P DDR4",
+  "parole": "pro b760 p ddr4 -b760m",
+  "rif": 115
+ },
+ "ASUS ROG Strix Z790-E": {
+  "cerca": "ASUS ROG Strix Z790-E Gaming WiFi II",
+  "parole": "strix z790 e ii",
+  "rif": 420
+ },
+ "MSI B450 Tomahawk Max II": {
+  "cerca": "MSI B450 Tomahawk Max II",
+  "parole": "b450 tomahawk max ii",
+  "rif": 75
+ },
+ "Gigabyte X570 Aorus Elite": {
+  "cerca": "Gigabyte X570 Aorus Elite",
+  "parole": "x570 aorus elite",
+  "rif": 170
+ },
+ "ASRock A620M-HDV": {
+  "cerca": "ASRock A620M-HDV/M.2",
+  "parole": "a620m hdv",
+  "rif": 85
+ },
+ "MSI MAG B850 Tomahawk": {
+  "cerca": "MSI MAG B850 Tomahawk MAX WiFi",
+  "parole": "b850 tomahawk max",
+  "rif": 230
+ },
+ "Gigabyte X870E Aorus Elite": {
+  "cerca": "Gigabyte X870E Aorus Elite WiFi7",
+  "parole": "x870e aorus elite",
+  "rif": 400
+ },
+ "ASUS ROG Strix B650E-I (ITX)": {
+  "cerca": "ASUS ROG Strix B650E-I Gaming WiFi",
+  "parole": "strix b650e i",
+  "rif": 300
+ },
+ "MSI MPG B760I Edge (ITX)": {
+  "cerca": "MSI MPG B760I Edge WiFi",
+  "parole": "b760i edge",
+  "rif": 230
+ },
+ "MSI PRO Z890-P": {
+  "cerca": "MSI PRO Z890-P WiFi",
+  "parole": "pro z890 p",
+  "rif": 230
+ },
+ "ASUS ROG Strix Z890-E": {
+  "cerca": "ASUS ROG Strix Z890-E Gaming WiFi",
+  "parole": "strix z890 e",
+  "rif": 450
+ },
+ "16 GB DDR4 3200": {
+  "cerca": "16GB DDR4 3200 kit",
+  "parole": "16gb ddr4 ~3200",
+  "rif": 45
+ },
+ "16 GB DDR5 6000": {
+  "cerca": "16GB DDR5 6000 kit",
+  "parole": "16gb ddr5 ~6000",
+  "rif": 70
+ },
+ "32 GB DDR5 6000": {
+  "cerca": "32GB DDR5 6000 kit",
+  "parole": "32gb ddr5 ~6000",
+  "rif": 120
+ },
+ "64 GB DDR5 6000": {
+  "cerca": "64GB DDR5 6000 kit",
+  "parole": "64gb ddr5 ~6000",
+  "rif": 230
+ },
+ "32 GB DDR4 3600": {
+  "cerca": "32GB DDR4 3600 kit",
+  "parole": "32gb ddr4 ~3600",
+  "rif": 75
+ },
+ "16 GB DDR5 5600": {
+  "cerca": "16GB DDR5 5600",
+  "parole": "16gb ddr5 ~5600",
+  "rif": 60
+ },
+ "32 GB DDR5 6400 RGB": {
+  "cerca": "32GB DDR5 6400 RGB",
+  "parole": "32gb ddr5 ~6400 rgb",
+  "rif": 140
+ },
+ "96 GB DDR5 5600": {
+  "cerca": "96GB DDR5 5600 kit",
+  "parole": "96gb ddr5 ~5600",
+  "rif": 330
+ },
+ "16 GB DDR4 3600": {
+  "cerca": "16GB DDR4 3600 kit",
+  "parole": "16gb ddr4 ~3600",
+  "rif": 50
+ },
+ "64 GB DDR4 3200": {
+  "cerca": "64GB DDR4 3200 kit",
+  "parole": "64gb ddr4 ~3200",
+  "rif": 130
+ },
+ "32 GB DDR5 5600": {
+  "cerca": "32GB DDR5 5600 kit",
+  "parole": "32gb ddr5 ~5600",
+  "rif": 95
+ },
+ "64 GB DDR5 6400": {
+  "cerca": "64GB DDR5 6400 kit",
+  "parole": "64gb ddr5 ~6400",
+  "rif": 260
+ },
+ "NVIDIA RTX 4060 8 GB": {
+  "cerca": "GeForce RTX 4060 8GB",
+  "parole": "rtx 4060",
+  "rif": 300
+ },
+ "AMD RX 7800 XT 16 GB": {
+  "cerca": "Radeon RX 7800 XT",
+  "parole": "rx 7800 xt",
+  "rif": 500
+ },
+ "NVIDIA RTX 4070 Super 12 GB": {
+  "cerca": "GeForce RTX 4070 Super",
+  "parole": "rtx 4070 super",
+  "rif": 620
+ },
+ "NVIDIA RTX 4080 Super 16 GB": {
+  "cerca": "GeForce RTX 4080 Super",
+  "parole": "rtx 4080 super",
+  "rif": 1050
+ },
+ "NVIDIA RTX 3060 12 GB": {
+  "cerca": "GeForce RTX 3060 12GB",
+  "parole": "rtx 3060 12gb",
+  "rif": 260
+ },
+ "AMD RX 7600 8 GB": {
+  "cerca": "Radeon RX 7600 8GB",
+  "parole": "rx 7600",
+  "rif": 260
+ },
+ "NVIDIA RTX 4060 Ti 8 GB": {
+  "cerca": "GeForce RTX 4060 Ti 8GB",
+  "parole": "rtx 4060 ti 8gb",
+  "rif": 400
+ },
+ "AMD RX 7700 XT 12 GB": {
+  "cerca": "Radeon RX 7700 XT",
+  "parole": "rx 7700 xt",
+  "rif": 430
+ },
+ "AMD RX 7900 GRE 16 GB": {
+  "cerca": "Radeon RX 7900 GRE",
+  "parole": "rx 7900 gre",
+  "rif": 550
+ },
+ "NVIDIA RTX 5070 12 GB": {
+  "cerca": "GeForce RTX 5070 12GB",
+  "parole": "rtx 5070",
+  "rif": 620
+ },
+ "NVIDIA RTX 4070 Ti Super 16 GB": {
+  "cerca": "GeForce RTX 4070 Ti Super",
+  "parole": "rtx 4070 ti super",
+  "rif": 850
+ },
+ "AMD RX 7900 XTX 24 GB": {
+  "cerca": "Radeon RX 7900 XTX",
+  "parole": "rx 7900 xtx",
+  "rif": 900
+ },
+ "NVIDIA RTX 5080 16 GB": {
+  "cerca": "GeForce RTX 5080",
+  "parole": "rtx 5080",
+  "rif": 1100
+ },
+ "NVIDIA RTX 4090 24 GB": {
+  "cerca": "GeForce RTX 4090",
+  "parole": "rtx 4090",
+  "rif": 1900
+ },
+ "NVIDIA RTX 3050 6 GB": {
+  "cerca": "GeForce RTX 3050 6GB",
+  "parole": "rtx 3050 6gb",
+  "rif": 180
+ },
+ "Intel Arc B580 12 GB": {
+  "cerca": "Intel Arc B580",
+  "parole": "arc b580",
+  "rif": 270
+ },
+ "NVIDIA RTX 5060 8 GB": {
+  "cerca": "GeForce RTX 5060 8GB",
+  "parole": "rtx 5060",
+  "rif": 320
+ },
+ "NVIDIA RTX 5060 Ti 16 GB": {
+  "cerca": "GeForce RTX 5060 Ti 16GB",
+  "parole": "rtx 5060 ti 16gb",
+  "rif": 480
+ },
+ "AMD RX 9060 XT 16 GB": {
+  "cerca": "Radeon RX 9060 XT 16G",
+  "parole": "rx 9060 xt 16g",
+  "rif": 400
+ },
+ "AMD RX 9070 16 GB": {
+  "cerca": "Radeon RX 9070",
+  "parole": "rx 9070",
+  "rif": 600
+ },
+ "AMD RX 9070 XT 16 GB": {
+  "cerca": "Radeon RX 9070 XT",
+  "parole": "rx 9070 xt",
+  "rif": 700
+ },
+ "NVIDIA RTX 5070 Ti 16 GB": {
+  "cerca": "GeForce RTX 5070 Ti",
+  "parole": "rtx 5070 ti",
+  "rif": 900
+ },
+ "NVIDIA RTX 5090 32 GB": {
+  "cerca": "GeForce RTX 5090",
+  "parole": "rtx 5090",
+  "rif": 2400
+ },
+ "SSD NVMe 500 GB": {
+  "cerca": "Kingston NV3 500GB",
+  "parole": "kingston nv3 500gb",
+  "rif": 45
+ },
+ "SSD NVMe 1 TB": {
+  "cerca": "Kingston NV3 1TB",
+  "parole": "kingston nv3 1tb",
+  "rif": 75
+ },
+ "SSD NVMe 2 TB": {
+  "cerca": "Kingston NV3 2TB",
+  "parole": "kingston nv3 2tb",
+  "rif": 140
+ },
+ "SSD NVMe Gen4 1 TB": {
+  "cerca": "Crucial P310 1TB",
+  "parole": "crucial p310 1tb",
+  "rif": 85
+ },
+ "SSD NVMe Gen4 2 TB": {
+  "cerca": "Crucial P310 2TB",
+  "parole": "crucial p310 2tb",
+  "rif": 160
+ },
+ "SSD NVMe 4 TB": {
+  "cerca": "Kingston NV3 4TB",
+  "parole": "kingston nv3 4tb",
+  "rif": 260
+ },
+ "SSD SATA 1 TB": {
+  "cerca": "Samsung 870 EVO 1TB",
+  "parole": "870 evo 1tb",
+  "rif": 60
+ },
+ "HDD 2 TB": {
+  "cerca": "Seagate BarraCuda 2TB",
+  "parole": "barracuda 2tb",
+  "rif": 55
+ },
+ "HDD 4 TB": {
+  "cerca": "Seagate BarraCuda 4TB",
+  "parole": "barracuda 4tb",
+  "rif": 90
+ },
+ "SSD NVMe Gen4 500 GB": {
+  "cerca": "Crucial P310 500GB",
+  "parole": "crucial p310 500gb",
+  "rif": 55
+ },
+ "SSD NVMe Gen4 1 TB alte prestazioni": {
+  "cerca": "Samsung 990 Pro 1TB",
+  "parole": "990 pro 1tb",
+  "rif": 110
+ },
+ "SSD SATA 2 TB": {
+  "cerca": "Samsung 870 EVO 2TB",
+  "parole": "870 evo 2tb",
+  "rif": 110
+ },
+ "SSD NVMe Gen5 2 TB": {
+  "cerca": "Crucial T705 2TB",
+  "parole": "t705 2tb",
+  "rif": 230
+ },
+ "Torre ad aria 120 mm": {
+  "cerca": "Thermalright Assassin X 120 Refined SE",
+  "parole": "assassin x 120 refined se",
+  "rif": 30
+ },
+ "Torre ad aria doppia ventola": {
+  "cerca": "Thermalright Peerless Assassin 120 SE",
+  "parole": "peerless assassin 120 se",
+  "rif": 55
+ },
+ "AIO 240 mm": {
+  "cerca": "Arctic Liquid Freezer III Pro 240",
+  "parole": "liquid freezer iii pro 240",
+  "rif": 90
+ },
+ "AIO 360 mm": {
+  "cerca": "Arctic Liquid Freezer III Pro 360",
+  "parole": "liquid freezer iii pro 360",
+  "rif": 140
+ },
+ "Dissipatore low-profile": {
+  "cerca": "Noctua NH-L9a-AM5",
+  "parole": "nh l9a",
+  "rif": 25
+ },
+ "Doppia torre 140 mm": {
+  "cerca": "Thermalright Phantom Spirit 120 SE",
+  "parole": "phantom spirit 120 se",
+  "rif": 45
+ },
+ "AIO 280 mm": {
+  "cerca": "Arctic Liquid Freezer III Pro 280",
+  "parole": "liquid freezer iii pro 280",
+  "rif": 110
+ },
+ "Torre ad aria compatta": {
+  "cerca": "Arctic Freezer 36",
+  "parole": "arctic freezer 36",
+  "rif": 25
+ },
+ "Torre ad aria premium 160 mm": {
+  "cerca": "Noctua NH-D15 G2",
+  "parole": "nh d15 g2",
+  "rif": 70
+ },
+ "AIO 360 mm premium": {
+  "cerca": "NZXT Kraken Elite 360",
+  "parole": "kraken elite 360",
+  "rif": 170
+ },
+ "AIO 420 mm": {
+  "cerca": "Arctic Liquid Freezer III Pro 420",
+  "parole": "liquid freezer iii pro 420",
+  "rif": 190
+ },
+ "550 W 80+ Bronze": {
+  "cerca": "Corsair CX550",
+  "parole": "cx550",
+  "rif": 70
+ },
+ "750 W 80+ Gold": {
+  "cerca": "Corsair RM750e",
+  "parole": "rm750e",
+  "rif": 100
+ },
+ "850 W 80+ Gold": {
+  "cerca": "Corsair RM850e",
+  "parole": "rm850e",
+  "rif": 130
+ },
+ "1000 W 80+ Gold": {
+  "cerca": "Corsair RM1000e",
+  "parole": "rm1000e",
+  "rif": 180
+ },
+ "650 W 80+ Bronze": {
+  "cerca": "Corsair CX650",
+  "parole": "cx650",
+  "rif": 80
+ },
+ "650 W 80+ Gold": {
+  "cerca": "MSI MAG A650GL",
+  "parole": "a650gl",
+  "rif": 90
+ },
+ "750 W 80+ Gold modulare": {
+  "cerca": "be quiet! Pure Power 13 M 750W",
+  "parole": "pure power 13 m 750w",
+  "rif": 110
+ },
+ "1200 W 80+ Platinum": {
+  "cerca": "Corsair HX1200i",
+  "parole": "hx1200i",
+  "rif": 240
+ },
+ "500 W 80+ Bronze": {
+  "cerca": "be quiet! System Power 11 500W",
+  "parole": "system power 11 500w",
+  "rif": 50
+ },
+ "750 W 80+ Bronze": {
+  "cerca": "Corsair CX750",
+  "parole": "cx750",
+  "rif": 85
+ },
+ "850 W 80+ Platinum modulare": {
+  "cerca": "Corsair HX850i",
+  "parole": "hx850i",
+  "rif": 160
+ },
+ "1000 W 80+ Platinum": {
+  "cerca": "Corsair HX1000i",
+  "parole": "hx1000i",
+  "rif": 210
+ },
+ "1300 W 80+ Platinum": {
+  "cerca": "Seasonic Prime TX-1300",
+  "parole": "prime tx 1300w",
+  "rif": 320
+ },
+ "Case ATX airflow nero": {
+  "cerca": "Corsair 4000D Airflow",
+  "parole": "4000d airflow",
+  "rif": 70
+ },
+ "Case ATX vetro bianco": {
+  "cerca": "NZXT H5 Flow",
+  "parole": "nzxt h5 flow",
+  "rif": 95
+ },
+ "Case compatto mid-tower": {
+  "cerca": "Fractal Design Pop Mini Air",
+  "parole": "pop mini air",
+  "rif": 80
+ },
+ "Mini-ITX compatto": {
+  "cerca": "Cooler Master NR200P V2",
+  "parole": "nr200p v2",
+  "rif": 85
+ },
+ "Full tower": {
+  "cerca": "Phanteks Enthoo Pro 2",
+  "parole": "enthoo pro 2",
+  "rif": 130
+ },
+ "Mesh frontale airflow": {
+  "cerca": "Lian Li Lancool 207",
+  "parole": "lancool 207",
+  "rif": 65
+ },
+ "Dual chamber vetro": {
+  "cerca": "Lian Li O11 Dynamic EVO",
+  "parole": "o11 dynamic evo",
+  "rif": 110
+ },
+ "Case silenzioso insonorizzato": {
+  "cerca": "be quiet! Pure Base 500",
+  "parole": "pure base 500",
+  "rif": 100
+ },
+ "Micro-ATX compatto con vetro": {
+  "cerca": "Cooler Master MasterBox Q300L",
+  "parole": "q300l",
+  "rif": 60
+ },
+ "Mid-tower 4 ventole RGB": {
+  "cerca": "Montech Air 903 Max",
+  "parole": "air 903 max",
+  "rif": 85
+ },
+ "ATX premium alluminio": {
+  "cerca": "Fractal Design North",
+  "parole": "fractal north",
+  "rif": 160
+ },
+ "Case ITX ventilato": {
+  "cerca": "Fractal Design Terra",
+  "parole": "fractal terra",
+  "rif": 110
+ }
+}
