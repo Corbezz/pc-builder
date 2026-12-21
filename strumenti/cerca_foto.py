@@ -43,8 +43,17 @@ for nome, pagine in PAGINE.items():
     s, n = slug(nome), 0
     riepilogo[nome] = []
     for pagina in pagine:
+        r = None
         try:
             parola = None
+            if pagina.startswith("cerca:"):
+                # cerca il modello sul comparatore e apre il primo prodotto trovato
+                rs = requests.get("https://geizhals.de/", params={"fs": pagina[6:], "hloc": "de"}, headers=UA, timeout=60)
+                link = re.search(r'href="((?:https://geizhals\.de/)?[a-z0-9-]+-a\d+\.html)', rs.text)
+                print(f"{rs.status_code} cerca {pagina[6:]} -> {link.group(1) if link else 'niente'}")
+                if not link:
+                    continue
+                pagina = urljoin("https://geizhals.de/", link.group(1))
             if pagina.startswith("img:"):
                 lista = [pagina[4:]]
             else:
@@ -82,7 +91,7 @@ for nome, pagine in PAGINE.items():
                 im.thumbnail((800, 800))
                 f = OUT / f"{s}_{n}.jpg"
                 im.save(f, quality=85)
-                riepilogo[nome].append({"file": f.name, "url": u, "pagina": pagina, "dim": im.size})
+                riepilogo[nome].append({"file": f.name, "url": u, "pagina": pagina, "dim": im.size, "titolo": (re.search(r"<title>(.*?)</title>", r.text, re.S).group(1).strip() if r is not None and "<title>" in r.text else "")})
                 print("   ok", f.name, im.size, u)
         except Exception as e:
             print("!", pagina, e)
