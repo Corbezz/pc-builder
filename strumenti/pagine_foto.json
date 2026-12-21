@@ -1,5 +1,5 @@
 {
- "AMD RX 7700 XT 12 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7700-xt-12g-gddr6|pulse"],
- "AMD RX 7900 GRE 16 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6|pulse"],
- "AMD RX 7900 XTX 24 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-xtx-24g-gddr6|pulse"]
+ "AMD RX 7700 XT 12 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7700-xt-12g-gddr6|rx7700"],
+ "AMD RX 7900 GRE 16 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6|rx7900gre", "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6|7900_gre"],
+ "AMD RX 7900 XTX 24 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-xtx-24g-gddr6|rx7900xtx", "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-xtx-24g-gddr6|7900_xtx"]
 }

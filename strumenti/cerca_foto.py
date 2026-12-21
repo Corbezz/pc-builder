@@ -57,7 +57,7 @@ for nome, pagine in PAGINE.items():
                 lista = immagini(r.text, r.url)
                 if parola:
                     lista = [urljoin(r.url, u.replace("&amp;", "&")) for u in
-                             re.findall(r'<img[^>]+src=["\']([^"\']+)', r.text, re.I) if parola in u.lower() and "Glass.Mapper" not in u][:3] + lista
+                             re.findall(r'(?:src|href|data-src|srcset)=["\']([^"\']+)', r.text, re.I) if parola in u.lower() and "Glass.Mapper" not in u][:3] + [u for u in lista if parola in u.lower()]
             for u in lista:
                 try:
                     ri = requests.get(u, headers=UA, timeout=25)
