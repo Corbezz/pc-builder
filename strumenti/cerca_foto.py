@@ -61,7 +61,13 @@ for nome, pagine in PAGINE.items():
             for u in lista:
                 try:
                     ri = requests.get(u, headers=UA, timeout=25)
-                    im = Image.open(io.BytesIO(ri.content)).convert("RGB")
+                    im = Image.open(io.BytesIO(ri.content))
+                    if im.mode in ("RGBA", "LA", "P"):
+                        im = im.convert("RGBA")
+                        sfondo = Image.new("RGB", im.size, "white")
+                        sfondo.paste(im, mask=im.split()[-1])
+                        im = sfondo
+                    im = im.convert("RGB")
                 except Exception as e:
                     print("   ! immagine illeggibile", u, e)
                     continue
