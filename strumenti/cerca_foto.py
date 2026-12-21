@@ -72,7 +72,7 @@ for nome, pagine in PAGINE.items():
                 if m:
                     v = next(g for g in m.groups() if g)
                     v = float(v.replace(".", "").replace(",", ".")) if "," in v else float(v)
-                    riepilogo.setdefault("_prezzi", {})[nome] = {"p": v, "pagina": pagina}
+                    riepilogo.setdefault("_prezzi", {}).setdefault(nome, []).append({"p": v, "pagina": pagina, "titolo": (re.search(r"<title>(.*?)</title>", r.text, re.S).group(1).strip() if "<title>" in r.text else "")})
                     print("   prezzo", v)
             for u in lista:
                 try:
@@ -97,4 +97,4 @@ for nome, pagine in PAGINE.items():
             print("!", pagina, e)
 
 (OUT / "riepilogo.json").write_text(json.dumps(riepilogo, indent=1, ensure_ascii=False))
-print("senza foto:", [k for k, v in riepilogo.items() if not v])
+print("senza foto:", [k for k, v in riepilogo.items() if not v and k != "_prezzi"])
