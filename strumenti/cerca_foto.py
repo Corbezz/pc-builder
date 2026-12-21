@@ -32,7 +32,7 @@ def immagini(html, base):
     viste, ris = set(), []
     for u in trovate:
         u = urljoin(base, u.replace("&amp;", "&"))
-        if u.startswith("https://") and u not in viste:
+        if u.startswith("https://") and "Glass.Mapper" not in u and u not in viste:
             viste.add(u)
             ris.append(u)
     return ris[:4]
@@ -57,7 +57,7 @@ for nome, pagine in PAGINE.items():
                 lista = immagini(r.text, r.url)
                 if parola:
                     lista = [urljoin(r.url, u.replace("&amp;", "&")) for u in
-                             re.findall(r'<img[^>]+src=["\']([^"\']+)', r.text, re.I) if parola in u.lower()][:3] + lista
+                             re.findall(r'<img[^>]+src=["\']([^"\']+)', r.text, re.I) if parola in u.lower() and "Glass.Mapper" not in u][:3] + lista
             for u in lista:
                 try:
                     ri = requests.get(u, headers=UA, timeout=25)

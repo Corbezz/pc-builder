@@ -1,15 +1,5 @@
 {
- "ASUS ROG Strix Z790-E": ["https://rog.asus.com/motherboards/rog-strix/rog-strix-z790-e-gaming-wifi-ii/"],
- "MSI B450 Tomahawk Max II": ["https://geizhals.de/2405571", "https://www.adorama.com/used-msi-b450-tomahawk-max-ii-am4-sata-6gb-s-atx-motherboard-sku1531226/p/us1531226"],
- "Gigabyte X570 Aorus Elite": ["https://www.coolblue.nl/en/product/834803/gigabyte-x570-aorus-elite.html", "https://www.newegg.com/gigabyte-x570-aorus-elite/p/N82E16813145160"],
- "NVIDIA RTX 4070 Super 12 GB": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"],
- "NVIDIA RTX 4080 Super 16 GB": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/"],
- "NVIDIA RTX 4060 Ti 8 GB": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"],
- "NVIDIA RTX 4070 Ti Super 16 GB": ["https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rtx4070tis-o16g-gaming/"],
- "AMD RX 7700 XT 12 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7700-xt-12g-gddr6"],
- "AMD RX 7900 GRE 16 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6"],
- "AMD RX 7900 XTX 24 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-xtx-24g-gddr6"],
- "500 W 80+ Bronze": ["img:https://www.bequiet.com/cdn/shop/collections/psu-be-quiet-series-overview-page-system-power-11.webp?v=1793978500&width=800"],
- "850 W 80+ Platinum modulare": ["img:https://assets.corsair.com/image/upload/c_pad,q_auto,h_1024,w_1024,f_auto/products/Power-Supply-Units/CP-9020073-NA/Gallery/HX850i_001.webp"],
- "Mini-ITX compatto": ["img:https://www.coolermaster.com/on/demandware.static/-/Sites-cooler-master-main/default/dw20502e72/Assets/masterbox-nr200p-v2/large/nr200p-v2-black-gallery-05.png"]
+ "AMD RX 7700 XT 12 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7700-xt-12g-gddr6|pulse"],
+ "AMD RX 7900 GRE 16 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-gre-16g-gddr6|pulse"],
+ "AMD RX 7900 XTX 24 GB": ["https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-xtx-24g-gddr6|pulse"]
 }
