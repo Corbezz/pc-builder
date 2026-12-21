@@ -30,12 +30,16 @@ quelle con `-` davanti escludono il risultato (es. `-b760m`).
 ## Nota
 Se nel progetto Supabase hai già dei prezzi, quelli reali dello scraper hanno la precedenza.
 
-## Aggiornamento automatico
-Il sito è su GitHub Pages e legge `prezzi.json` ogni volta che si apre.
-idealo blocca i server di GitHub, quindi l'aggiornamento gira dal tuo PC:
-ogni giorno alle 9:00 l'Utilità di pianificazione lancia `aggiorna_prezzi.bat`, che prende i prezzi
-con un browser (Playwright), li salva e li carica su GitHub. Il PC deve essere acceso.
-Il risultato di ogni giro è in `aggiornamento.log`.
+## Aggiornamento automatico (API ufficiale eBay)
+idealo blocca i programmi automatici, quindi i prezzi automatici arrivano dall'API ufficiale di eBay.it
+(annunci nuovi a prezzo fisso, venditori con almeno 50 feedback e 97% positivi, spedizione inclusa).
+Ogni mattina alle 6 GitHub lancia `prezzi_ebay.py`, salva `prezzi.json` e il sito si aggiorna da solo.
 
-Per installarlo su un altro PC: clona il repository, poi doppio clic su `installa_aggiornamento.bat`.
-Per toglierlo: `schtasks /Delete /TN "PC Builder - aggiorna prezzi" /F`
+Da fare una volta sola:
+1. Crea un account gratis su https://developer.ebay.com e crea una "Application" (keyset **Production**).
+2. Copia **App ID (Client ID)** e **Cert ID (Client Secret)**.
+3. Su GitHub: repository → Settings → Secrets and variables → Actions → New repository secret:
+   `EBAY_CLIENT_ID` e `EBAY_CLIENT_SECRET`.
+4. Actions → "Aggiorna prezzi (eBay)" → Run workflow per provarlo subito.
+
+Prova dal tuo PC: imposta le due variabili d'ambiente e lancia `python prezzi_ebay.py --solo "AIO 240 mm"`.
