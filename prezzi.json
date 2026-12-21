@@ -806,6 +806,348 @@
    "img": "https://cdn.idealo.com/folder/Product/202863/2/202863209/s10_produktbild_mittelgross/fractal-design-terra.jpg",
    "data": "2026-12-20",
    "fonte": "idealo.it"
+  },
+  "Arctic P12 PWM 120 mm": {
+   "p": 3.48,
+   "modello": "ARCTIC P12",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/arctic-p12-luefter-v33930.html"
+  },
+  "Arctic P14 PWM 140 mm": {
+   "p": 5.74,
+   "modello": "ARCTIC P14 PWM PST",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/arctic-p14-pwm-pst-v136937.html"
+  },
+  "Noctua NF-A12x25 PWM 120 mm": {
+   "p": 29.85,
+   "modello": "Noctua NF-A12x25 PWM",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/noctua-nf-a12x25-pwm-a1813140.html"
+  },
+  "Ventola 120 mm silenziosa": {
+   "p": 6.89,
+   "modello": "be quiet! Pure Wings 3 PWM",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/be-quiet-pure-wings-3-pwm-bl105-a3049951.html"
+  },
+  "Monitor 24\" Full HD 100 Hz": {
+   "p": 84.54,
+   "modello": "AOC 24B3HA2",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/aoc-24b3ha2-a3140813.html"
+  },
+  "Monitor 27\" 4K 144 Hz IPS": {
+   "p": 557.31,
+   "modello": "LG UltraGear GR9 27GR93U-B",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/lg-ultragear-27gr93u-b-a3004514.html"
+  },
+  "Monitor 32\" 4K 60 Hz": {
+   "p": 229.0,
+   "modello": "Samsung ViewFinity S7 S70D",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/samsung-viewfinity-s7-s70d-2024-ls32d700eauxen-a3220053.html"
+  },
+  "Monitor 34\" ultrawide 144 Hz": {
+   "p": 222.0,
+   "modello": "Samsung Odyssey G5 G55T",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/samsung-odyssey-g5-g55t-2023-lc34g55twwpxen-a2950590.html"
+  },
+  "Tastiera a membrana layout ITA": {
+   "p": 8.89,
+   "modello": "Logitech K120",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-k120-keyboard-schwarz-920-002489-a539644.html"
+  },
+  "Tastiera meccanica TKL layout ITA": {
+   "p": 76.0,
+   "modello": "HP HyperX Alloy Origins Core",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/hp-hyperx-alloy-origins-core-hx-kb7rdx-de-a2671770.html"
+  },
+  "Mouse ottico 1600 DPI": {
+   "p": 3.02,
+   "modello": "Logitech B100 Optical Mouse nero",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-b100-optical-mouse-black-910-003357-a891120.html"
+  },
+  "Mouse gaming 8000 DPI": {
+   "p": 15.05,
+   "modello": "Logitech G203/G102 Lightsync",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-g203-lightsync-schwarz-910-005796-a2289160.html"
+  },
+  "Mouse wireless ergonomico": {
+   "p": 38.9,
+   "modello": "Logitech Lift Vertical Ergonomic Mouse",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-lift-vertical-ergonomic-mouse-910-006473-a2717889.html"
+  },
+  "Mouse gaming wireless leggero": {
+   "p": 71.99,
+   "modello": "Razer DeathAdder V3 HyperSpeed nero",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/razer-deathadder-v3-hyperspeed-schwarz-soft-touch-rz01-05140100-r3g1-a3216456.html"
+  },
+  "Pasta termica 4 g": {
+   "p": 3.52,
+   "modello": "ARCTIC MX-4",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/arctic-mx-4-actcp00031b-a3007416.html"
+  },
+  "Cavo DisplayPort 1.4 2 m": {
+   "p": 14.99,
+   "modello": "Club 3D DisplayPort 1.4 cavo HBR3 nero",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/club-3d-displayport-displayport-1-4-hbr3-kabel-cac-2068-a1765372.html"
+  },
+  "Cavo HDMI 2.1 2 m": {
+   "p": 19.78,
+   "modello": "Club 3D Ultra High Speed HDMI 2.1 cavo 4K120Hz",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/club-3d-ultra-high-speed-hdmi-kabel-10k-cac-1372-a1938037.html"
+  },
+  "Scheda WiFi 6E PCIe con Bluetooth": {
+   "p": 50.9,
+   "modello": "TP-Link AXE5400",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/tp-link-axe5400-archer-txe75e-a2805420.html"
+  },
+  "Hub USB 3.0 4 porte": {
+   "p": 8.18,
+   "modello": "TP-Link USB-Hub",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/tp-link-usb-hub-uh400-a1260481.html"
+  },
+  "Webcam Full HD con microfono": {
+   "p": 56.99,
+   "modello": "Logitech HD Pro C920",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-hd-pro-c920-960-001055-a732329.html"
+  },
+  "Cuffie gaming con microfono": {
+   "p": 60.02,
+   "modello": "HP HyperX Cloud II rosso",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/kingston-hyperx-cloud-ii-rot-khx-hscp-rd-a1223108.html"
+  },
+  "Tappetino mouse XL": {
+   "p": 26.99,
+   "modello": "SteelSeries QcK XXL nero",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/steelseries-qck-xxl-schwarz-63429-a3197345.html"
+  },
+  "Kit viti e fascette per cavi": {
+   "p": 7.91,
+   "modello": "Hama fascette a strappo",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/hama-klett-kabelbinder-00020546-a2342773.html"
+  },
+  "Ventola 140 mm premium": {
+   "p": 17.89,
+   "modello": "be quiet! Silent Wings 4 PWM",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/be-quiet-silent-wings-4-pwm-bl096-a2763729.html"
+  },
+  "Kit 3 ventole 120 mm premium ARGB": {
+   "p": 98.4,
+   "modello": "Lian Li Uni Fan SL-Infinity SL-INF120 ARGB",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/lian-li-uni-fan-sl-inf120-rgb-uf-slin120-3b-a2753206.html"
+  },
+  "Monitor 27\" OLED 240 Hz": {
+   "p": 688.85,
+   "modello": "LG UltraGear OLED GS9 27GS95QE-B",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/lg-ultragear-oled-27gs95qe-b-a3091299.html"
+  },
+  "Tastiera wireless da ufficio": {
+   "p": 79.0,
+   "modello": "Logitech MX Keys S",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-mx-keys-s-graphite-920-011565-a2964796.html"
+  },
+  "Tastiera meccanica full size RGB": {
+   "p": 79.9,
+   "modello": "Corsair Gaming K70 CORE",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/corsair-gaming-k70-core-ch-910991e-de-a3039690.html"
+  },
+  "Mouse wireless da ufficio avanzato": {
+   "p": 87.0,
+   "modello": "Logitech MX Master 3S",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-mx-master-3s-graphite-910-006559-a2740538.html"
+  },
+  "Mouse gaming wireless economico": {
+   "p": 32.99,
+   "modello": "Logitech G305 Lightspeed",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-g305-lightspeed-schwarz-910-005282-a1826984.html"
+  },
+  "Altoparlanti PC 2.0": {
+   "p": 41.99,
+   "modello": "Logitech Z207 nero",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-z207-schwarz-980-001295-a1716011.html"
+  },
+  "Adattatore Bluetooth USB": {
+   "p": 7.43,
+   "modello": "TP-Link UB500 Nano V1",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/tp-link-ub500-nano-a2611244.html"
+  },
+  "Gruppo di continuità (UPS) 700 VA": {
+   "p": 75.8,
+   "modello": "APC Easy UPS",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/apc-easy-ups-700va-bvx700li-a2375456.html"
+  },
+  "Microfono USB": {
+   "p": 139.8,
+   "modello": "HP HyperX QuadCast S",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/kingston-hyperx-quadcast-s-hmiq1s-xx-rg-g-a2383804.html"
+  },
+  "Cuffie wireless gaming": {
+   "p": 74.95,
+   "modello": "Logitech G535 Lightspeed nero",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/logitech-g535-lightspeed-981-000972-a2749919.html"
+  },
+  "500 W 80+ Bronze": {
+   "p": 53.88,
+   "modello": "be quiet! System Power 11 550W",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/be-quiet-system-power-11-550w-atx-3-1-bp010eu-a3478224.html"
+  },
+  "850 W 80+ Platinum modulare": {
+   "p": 219.5,
+   "modello": "Corsair HXi Series 2023 (ATX 3.1)",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/corsair-professional-series-2023-hxi-atx-3-0-v130856.html"
+  },
+  "Monitor 27\" Full HD 180 Hz gaming": {
+   "p": 160.29,
+   "modello": "AOC 27G4X",
+   "img": "",
+   "data": "2026-12-21",
+   "fonte": "geizhals.de",
+   "negozio": "",
+   "url": "https://geizhals.de/aoc-27g4x-a3112892.html"
   }
  }
 }
