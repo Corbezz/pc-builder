@@ -1,6 +1,6 @@
 <resources>
-    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">#0f172a</item>
-        <item name="android:windowBackground">@android:color/white</item>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#14171d</item>
+        <item name="android:windowBackground">#08090c</item>
     </style>
 </resources>
