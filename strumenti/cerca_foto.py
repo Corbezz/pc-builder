@@ -44,11 +44,21 @@ for nome, pagine in PAGINE.items():
     riepilogo[nome] = []
     for pagina in pagine:
         try:
-            r = requests.get(pagina, headers=UA, timeout=25)
-            print(f"{r.status_code} {pagina}")
-            if r.status_code != 200:
-                continue
-            for u in immagini(r.text, r.url):
+            parola = None
+            if pagina.startswith("img:"):
+                lista = [pagina[4:]]
+            else:
+                if "|" in pagina:
+                    pagina, parola = pagina.split("|", 1)
+                r = requests.get(pagina, headers=UA, timeout=60)
+                print(f"{r.status_code} {pagina}")
+                if r.status_code != 200:
+                    continue
+                lista = immagini(r.text, r.url)
+                if parola:
+                    lista = [urljoin(r.url, u.replace("&amp;", "&")) for u in
+                             re.findall(r'<img[^>]+src=["\']([^"\']+)', r.text, re.I) if parola in u.lower()][:3] + lista
+            for u in lista:
                 try:
                     ri = requests.get(u, headers=UA, timeout=25)
                     im = Image.open(io.BytesIO(ri.content)).convert("RGB")

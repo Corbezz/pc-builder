@@ -2,7 +2,7 @@ name: Cerca foto prodotti
 on:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   foto:
     runs-on: ubuntu-latest
@@ -13,7 +13,11 @@ jobs:
           python-version: "3.12"
       - run: pip install requests pillow
       - run: python strumenti/cerca_foto.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: foto-candidati
-          path: foto_candidati/
+      - name: Salva i candidati su un ramo a parte
+        run: |
+          cd foto_candidati
+          git init -q -b foto-candidati
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Foto candidate"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" foto-candidati
