@@ -1,5 +1,5 @@
 // Fa funzionare l'app anche offline: la pagina viene salvata, i prezzi si scaricano freschi quando c'è rete.
-const CACHE = "pcbuilder-v2";
+const CACHE = "pcbuilder-v3";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icone/icona-192.png", "./icone/icona-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

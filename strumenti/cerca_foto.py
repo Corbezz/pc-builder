@@ -1,0 +1,68 @@
+"""Scarica le foto ufficiali dei prodotti dalle pagine dei produttori.
+
+Legge solo i metadati pubblici della pagina (og:image, twitter:image, JSON-LD
+"image"). Se un sito rifiuta la richiesta, il prodotto viene saltato.
+Le foto candidate finiscono in foto_candidati/ per essere scelte a mano.
+"""
+import io, json, re, sys
+from pathlib import Path
+from urllib.parse import urljoin
+
+import requests
+from PIL import Image
+
+PAGINE = json.loads(Path(__file__).with_name("pagine_foto.json").read_text())
+OUT = Path("foto_candidati")
+OUT.mkdir(exist_ok=True)
+UA = {"User-Agent": "Mozilla/5.0 (compatible; pc-builder-foto/1.0; +https://github.com/Corbezz/pc-builder)",
+      "Accept-Language": "it,en;q=0.8"}
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+def immagini(html, base):
+    trovate = []
+    for pat in (r'<meta[^>]+(?:property|name)=["\'](?:og:image|og:image:url|twitter:image)["\'][^>]*content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:og:image|twitter:image)["\']'):
+        trovate += re.findall(pat, html, re.I)
+    for blocco in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+        trovate += re.findall(r'"image"\s*:\s*\[?\s*"([^"]+)"', blocco)
+    viste, ris = set(), []
+    for u in trovate:
+        u = urljoin(base, u.replace("&amp;", "&"))
+        if u.startswith("https://") and u not in viste:
+            viste.add(u)
+            ris.append(u)
+    return ris[:4]
+
+
+riepilogo = {}
+for nome, pagine in PAGINE.items():
+    s, n = slug(nome), 0
+    riepilogo[nome] = []
+    for pagina in pagine:
+        try:
+            r = requests.get(pagina, headers=UA, timeout=25)
+            print(f"{r.status_code} {pagina}")
+            if r.status_code != 200:
+                continue
+            for u in immagini(r.text, r.url):
+                try:
+                    ri = requests.get(u, headers=UA, timeout=25)
+                    im = Image.open(io.BytesIO(ri.content)).convert("RGB")
+                except Exception as e:
+                    print("   ! immagine illeggibile", u, e)
+                    continue
+                n += 1
+                im.thumbnail((800, 800))
+                f = OUT / f"{s}_{n}.jpg"
+                im.save(f, quality=85)
+                riepilogo[nome].append({"file": f.name, "url": u, "pagina": pagina, "dim": im.size})
+                print("   ok", f.name, im.size, u)
+        except Exception as e:
+            print("!", pagina, e)
+
+(OUT / "riepilogo.json").write_text(json.dumps(riepilogo, indent=1, ensure_ascii=False))
+print("senza foto:", [k for k, v in riepilogo.items() if not v])

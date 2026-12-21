@@ -1,0 +1,15 @@
+{
+ "ASUS ROG Strix Z790-E": ["https://rog.asus.com/motherboards/rog-strix/rog-strix-z790-e-gaming-wifi-ii/", "https://rog.asus.com/bt/motherboards/rog-strix/rog-strix-z790-e-gaming-wifi-ii/gallery/"],
+ "MSI B450 Tomahawk Max II": ["https://www.msi.com/Motherboard/B450-TOMAHAWK-MAX-II", "https://www.msi.com/Motherboard/B450-TOMAHAWK-MAX-II/Overview"],
+ "Gigabyte X570 Aorus Elite": ["https://www.gigabyte.com/eu/Motherboard/X570-AORUS-ELITE-rev-10", "https://www.gigabyte.com/Motherboard/X570-AORUS-ELITE-rev-10/sp"],
+ "NVIDIA RTX 4070 Super 12 GB": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"],
+ "NVIDIA RTX 4080 Super 16 GB": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/"],
+ "NVIDIA RTX 4060 Ti 8 GB": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"],
+ "NVIDIA RTX 4070 Ti Super 16 GB": ["https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/"],
+ "AMD RX 7700 XT 12 GB": ["https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html"],
+ "AMD RX 7900 GRE 16 GB": ["https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900-gre.html"],
+ "AMD RX 7900 XTX 24 GB": ["https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html"],
+ "500 W 80+ Bronze": ["https://www.bequiet.com/en-eu/products/system-power-11-500w", "https://www.bequiet.com/en-eu/products/system-power-11-550w"],
+ "850 W 80+ Platinum modulare": ["https://www.corsair.com/us/en/p/psu/cp-9020073-na/hxi-series-hx850i-high-performance-atx-power-supply-850-watt-80-plus-platinum-certified-psu-cp-9020073-na"],
+ "Mini-ITX compatto": ["https://www.coolermaster.com/en-global/products/masterbox-nr200p-v2/", "https://www.coolermaster.com/en-us/products/masterbox-nr200p-v2.html"]
+}
