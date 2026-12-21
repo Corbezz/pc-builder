@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Aggiorna i prezzi del PC Builder con l'API ufficiale di eBay (Browse API, eBay.it).
+Aggiorna i prezzi del PC Builder con l'API ufficiale di eBay (Browse API).
+Cerca prima su eBay.it, poi su eBay.de, .fr e .es (solo offerte che spediscono in Italia).
 
 Per ogni componente di prodotti.json cerca su eBay.it gli annunci NUOVI a prezzo fisso,
 tiene quelli che corrispondono davvero al modello (regole in comune.py),
@@ -58,7 +59,18 @@ def euro(x):
         return None
 
 
-def cerca(sess, tok, nome, cfg):
+# Negozi in ordine: prima eBay Italia, poi gli eBay europei che spediscono in Italia.
+MERCATI = [
+    ("EBAY_IT", "eBay.it", "it-IT"),
+    ("EBAY_DE", "eBay.de", "de-DE"),
+    ("EBAY_FR", "eBay.fr", "fr-FR"),
+    ("EBAY_ES", "eBay.es", "es-ES"),
+]
+
+
+def cerca(sess, tok, cfg, mercato=MERCATI[0]):
+    """Miglior offerta nuova per un prodotto su un marketplace eBay, o None."""
+    mid, sito, lingua = mercato
     lo, hi = round(cfg["rif"] * 0.3), round(cfg["rif"] * 8)
     params = {
         "q": cfg["cerca"],
@@ -69,11 +81,12 @@ def cerca(sess, tok, nome, cfg):
     r = sess.get(
         SEARCH_URL,
         params=params,
-        headers={"Authorization": f"Bearer {tok}", "X-EBAY-C-MARKETPLACE-ID": "EBAY_IT", "Accept-Language": "it-IT"},
+        headers={"Authorization": f"Bearer {tok}", "X-EBAY-C-MARKETPLACE-ID": mid,
+                 "X-EBAY-C-ENDUSERCTX": "contextualLocation=country=IT", "Accept-Language": lingua},
         timeout=30,
     )
     if r.status_code != 200:
-        raise RuntimeError(f"eBay ha risposto {r.status_code}")
+        raise RuntimeError(f"{sito} ha risposto {r.status_code}")
     migliori = []
     for it in r.json().get("itemSummaries", []):
         titolo = it.get("title", "")
@@ -89,12 +102,29 @@ def cerca(sess, tok, nome, cfg):
         sped = (it.get("shippingOptions") or [{}])[0].get("shippingCost")
         totale = prezzo + (euro(sped) or 0)
         img = (it.get("image") or {}).get("imageUrl", "")
+        url = it.get("itemWebUrl", "")
         migliori.append({"p": round(totale, 2), "modello": titolo,
                          "img": img if img.startswith("https://") else "",
-                         "url": it.get("itemWebUrl", ""), "fonte": "eBay.it"})
+                         "url": url if url.startswith("https://") else "",
+                         "fonte": sito, "negozio": str(sel.get("username", ""))[:60]})
     if not migliori:
         return None
     return min(migliori, key=lambda x: x["p"])
+
+
+def cerca_ovunque(sess, tok, cfg):
+    """Prova i negozi in ordine e si ferma al primo che ha il prodotto."""
+    errori = []
+    for m in MERCATI:
+        try:
+            r = cerca(sess, tok, cfg, m)
+        except Exception as e:  # un negozio giù non blocca gli altri
+            errori.append(str(e))
+            continue
+        if r:
+            return r, errori
+        time.sleep(0.2)
+    return None, errori
 
 
 def main():
@@ -120,26 +150,29 @@ def main():
     tok = token(cid, sec)
     s = requests.Session()
     ok = ko = 0
+    oggi = dt.date.today().isoformat()
+    for v in prezzi.values():  # prezzi vecchi senza data/negozio: vengono dall'aggiornamento del 20/12 su idealo
+        v.setdefault("data", vecchi.get("aggiornato", ""))
+        v.setdefault("fonte", vecchi.get("fonte", "idealo.it"))
     for i, (nome, cfg) in enumerate(prodotti.items(), 1):
-        try:
-            r = cerca(s, tok, nome, cfg)
-        except Exception as e:
-            r = None
-            print(f"[{i}/{len(prodotti)}] {nome}: errore ({e})")
+        r, errori = cerca_ovunque(s, tok, cfg)
         if r:
+            r["data"] = oggi
             prezzi[nome] = r
             ok += 1
-            print(f"[{i}/{len(prodotti)}] {nome}: € {r['p']:.2f}  ({r['modello']})")
+            print(f"[{i}/{len(prodotti)}] {nome}: € {r['p']:.2f} su {r['fonte']} ({r['negozio']}) - {r['modello']}")
         else:
             ko += 1
-            print(f"[{i}/{len(prodotti)}] {nome}: non trovato, tengo il prezzo di prima")
+            prima = prezzi.get(nome)
+            dove = f"tengo € {prima['p']:.2f} di {prima['fonte']} del {prima['data']}" if prima else "nessun prezzo reale"
+            print(f"[{i}/{len(prodotti)}] {nome}: non trovato, {dove}" + (f" ({'; '.join(errori)})" if errori else ""))
         time.sleep(0.3)
 
     if ok == 0:
         sys.exit("Nessun prezzo trovato: non salvo niente.")
-    dati = {"aggiornato": dt.date.today().isoformat(), "fonte": "eBay.it", "prezzi": prezzi}
+    dati = {"aggiornato": oggi, "fonte": "eBay", "prezzi": prezzi}
     a.out.write_text(json.dumps(dati, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n✓ {ok} prezzi aggiornati da eBay.it, {ko} non trovati")
+    print(f"\n✓ {ok} prezzi aggiornati, {ko} non trovati (tengono l'ultimo prezzo trovato)")
     scrivi_html(dati, a.html)
 
 
