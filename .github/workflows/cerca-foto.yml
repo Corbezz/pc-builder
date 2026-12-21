@@ -13,6 +13,10 @@ jobs:
           python-version: "3.12"
       - run: pip install requests pillow
       - run: python strumenti/cerca_foto.py
+      - name: Elenco dei pezzi salvati nel database (solo lettura)
+        run: |
+          curl -s "https://wcyumsqquhzkopfwckxr.supabase.co/rest/v1/parts?select=category,name,price,specs,image_url,active&order=id" \
+            -H "apikey: sb_publishable_46eufnvo5Rq0xit0gD_YWw_-g5ltaXe" -H "Authorization: Bearer sb_publishable_46eufnvo5Rq0xit0gD_YWw_-g5ltaXe" > foto_candidati/parti.json || true
       - name: Salva i candidati su un ramo a parte
         run: |
           cd foto_candidati

@@ -58,6 +58,13 @@ for nome, pagine in PAGINE.items():
                 if parola:
                     lista = [urljoin(r.url, u.replace("&amp;", "&")) for u in
                              re.findall(r'(?:src|href|data-src|srcset)=["\']([^"\']+)', r.text, re.I) if parola in u.lower() and "Glass.Mapper" not in u][:3] + [u for u in lista if parola in u.lower()]
+            if not pagina.startswith("img:") and r.status_code == 200:
+                m = re.search(r'"lowPrice"\s*:\s*"?([0-9]+(?:[.,][0-9]+)?)', r.text) or re.search(r'ab &euro;\s*([0-9.]+,[0-9]{2})|ab €\s*([0-9.]+,[0-9]{2})', r.text)
+                if m:
+                    v = next(g for g in m.groups() if g)
+                    v = float(v.replace(".", "").replace(",", ".")) if "," in v else float(v)
+                    riepilogo.setdefault("_prezzi", {})[nome] = {"p": v, "pagina": pagina}
+                    print("   prezzo", v)
             for u in lista:
                 try:
                     ri = requests.get(u, headers=UA, timeout=25)
