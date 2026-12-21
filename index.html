@@ -151,6 +151,7 @@ h2.sh2,.sh2 h2{font-size:22px;font-weight:800;letter-spacing:-.01em}.sh2 h2{marg
 .row.vuota .tile{background:none;border:1px dashed var(--ln2);color:var(--mut)}
 .cat{color:var(--mut);font-size:13px}
 .pick b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.pick small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
 .row .btn{min-width:92px}
 .tot{display:flex;justify-content:space-between;padding:4px 0;color:var(--mut);font-variant-numeric:tabular-nums}
 .tot.big{color:var(--ink);font-weight:800;font-size:24px;border-top:1px solid var(--ln);margin-top:10px;padding-top:14px}
@@ -306,6 +307,7 @@ h2.sh2,.sh2 h2{font-size:22px;font-weight:800;letter-spacing:-.01em}.sh2 h2{marg
         <label for="use">Uso principale</label>
         <select id="use"><option value="gaming">Gaming</option><option value="work">Lavoro e creazione contenuti</option><option value="bal">Equilibrata</option></select>
         <div class="acts"><button class="btn pri" id="auto">Crea la build</button></div>
+        <p class="note" id="autonote" hidden></p>
         <p class="note" id="upd"></p>
       </div>
       <div class="rows" id="rows"></div>
@@ -526,7 +528,7 @@ function render(){
   var h="",sum=0;
   CATS.forEach(function(c){
     var it=item(c.id);if(it)sum+=it.p;
-    h+='<div class="row'+(it?'':' vuota')+'">'+tileHtml(c.id,it)+'<div class="pick"><span class="cat">'+c.name+'</span>'+(it?'<b>'+escH(it.n)+'</b>'+altri(it.mod||it.n):'<b>Da scegliere</b>')+'</div>'+(it?'<span class="price">'+EUR(it.p)+'</span>':'<span></span>')+'<button class="btn'+(it?'':' pri')+'" data-c="'+c.id+'">'+(it?'Cambia':'Scegli')+'</button></div>';
+    h+='<div class="row'+(it?'':' vuota')+'">'+tileHtml(c.id,it)+'<div class="pick"><span class="cat">'+c.name+'</span>'+(it?'<b>'+escH(it.n)+'</b>'+(it.mod&&it.mod!==it.n?'<small>'+escH(it.mod)+'</small>':'')+altri(it.mod||it.n):'<b>Da scegliere</b>')+'</div>'+(it?'<span class="price">'+EUR(it.p)+'</span>':'<span></span>')+'<button class="btn'+(it?'':' pri')+'" data-c="'+c.id+'">'+(it?'Cambia':'Scegli')+'</button></div>';
   });
   document.getElementById("rows").innerHTML=h;
   var n=Object.keys(sel).length,fee=n?ASSEMBLY_FEE:0;
@@ -541,9 +543,10 @@ function render(){
   if(!n)cl.push(["w","Scegli il primo componente per iniziare."]);
   var bad=0;CATS.forEach(function(c){var it=item(c.id);if(it&&why(c.id,it)){bad++;cl.push(["e",c.name+": "+why(c.id,it)])}});
   if(!bad&&item("cpu")&&item("mb")&&item("ram"))cl.push(["","Processore, scheda madre e RAM sono compatibili."]);
-  if(psu&&psu.w&&(cpu||gpu)){var need=Math.round((((cpu&&cpu.w)||0)+((gpu&&gpu.w)||0)+100)*1.3/50)*50;
-    cl.push(psu.w>=need?["","Alimentatore adeguato (consigliati almeno "+need+" W)."]:["e","Alimentatore troppo debole: servono almeno "+need+" W."])}
-  if(co&&co.w&&cpu&&cpu.w&&co.w<cpu.w)cl.push(["w","Il dissipatore potrebbe non bastare per questo processore."]);
+  if(psu&&psu.w&&(cpu||gpu)){var need=wattServe(cpu,gpu);
+    cl.push(psu.w>=need?["","Alimentatore adeguato (consigliati almeno "+need+" W)."]:["e","Alimentatore troppo debole: servono almeno "+need+" W."]);
+    if(gpu&&gpu.t>=7&&!psu.custom&&effPsu(psu)<2)cl.push(["w","Con questa scheda video è meglio un alimentatore 80+ Gold o superiore."])}
+  if(co&&co.w&&cpu&&cpu.w&&co.w<consumo(cpu))cl.push(["w","Il dissipatore potrebbe non bastare per questo processore."]);
   var missing=CATS.filter(function(c){return sel[c.id]==null}).map(function(c){return c.name.toLowerCase()});
   if(n&&missing.length)cl.push(["w","Mancano: "+missing.join(", ")+"."]);
   document.getElementById("chk").innerHTML=cl.map(function(x){return '<li class="'+x[0]+'">'+x[1]+'</li>'}).join("");
@@ -605,40 +608,88 @@ document.getElementById("goSend").onclick=function(){if(VIEW==="cart"){document.
 function cap(n){var m=/(\d+)\s*(TB|GB)/i.exec(n);return m?(m[2].toUpperCase()==="TB"?m[1]*1000:+m[1]):0}
 function list(id){return cat(id).items.map(function(it,i){return {it:it,i:i}}).filter(function(x){return !x.it.custom&&!x.it.off})}
 function cheapest(a,f){var r=null;a.forEach(function(x){if(f(x.it)&&(!r||x.it.p<r.it.p))r=x});return r}
+// Resa nei lavori pesanti (montaggio, rendering), dove contano i core: il livello t vale invece per i giochi
+var MULTI={"AMD Ryzen 5 5500":3,"AMD Ryzen 5 5600":3,"AMD Ryzen 5 7500F":5,"AMD Ryzen 5 7600":5,"AMD Ryzen 5 9600X":5,"AMD Ryzen 7 5700X3D":5,"AMD Ryzen 7 5800X3D":5,"AMD Ryzen 7 7700":6,"AMD Ryzen 7 7800X3D":6,"AMD Ryzen 7 9700X":7,"AMD Ryzen 7 9800X3D":7,"AMD Ryzen 9 7900X":8,"AMD Ryzen 9 9950X":10,"AMD Ryzen 9 7950X3D":10,"Intel Core i3-12100F":2,"Intel Core i5-12400F":4,"Intel Core i5-13400F":5,"Intel Core i5-12600K":6,"Intel Core i5-14600K":7,"Intel Core i7-13700K":9,"Intel Core i7-14700K":9,"Intel Core i9-14900K":10,"Intel Core Ultra 5 245K":7,"Intel Core Ultra 7 265K":9};
+function livCpu(it,use){var m=MULTI[it.n]||it.t;return use==="work"?m:use==="bal"?(it.t+m)/2:it.t}
+// Consumo vero sotto sforzo, più alto del TDP dichiarato
+function consumo(cpu){return /^Intel/.test(cpu.n)&&cpu.w>=125?(cpu.t>=8?250:180):Math.round(cpu.w*1.35)}
+function wattServe(cpu,gpu){return Math.ceil(((cpu&&cpu.w?consumo(cpu):0)+((gpu&&gpu.w)||0)+100)*1.3/50)*50}
+function effPsu(it){var n=it.n+" "+(it.mod||"");return /titanium|platinum/i.test(n)?3:/gold/i.test(n)?2:1}
+function isAio(it){return /^AIO/.test(it.n)}
+function mmAio(it){return isAio(it)?+(/\d{3}/.exec(it.n)||[0])[0]:0}
+// Nei case mATX entrano radiatori fino a 240 mm, in quelli ATX fino a 360
+function stanno(co,cs){return cs.f==="ITX"?false:mmAio(co)<=(cs.f==="mATX"?240:360)}
+// Minimi: ogni pezzo deve essere all'altezza di processore e scheda video
+function psuOk(p,cpu,gpu){return p.w>=Math.max(wattServe(cpu,gpu),gpu.t>=9?850:gpu.t>=7?750:0)&&effPsu(p)>=(gpu.t>=7?2:1)}
+function coolOk(k,cpu){return k.w>=consumo(cpu)&&(cpu.t<9||isAio(k))}
+function mbOk(m,cpu,gpu){return m.sock===cpu.sock&&(m.q||1)>=(cpu.w>=120||cpu.t>=9||gpu.t>=9?2:1)}
+function caseOk(c,m,gpu){return c.f!=="ITX"&&SZ[c.f]>=SZ[m.f]&&(gpu.t<8||c.f==="ATX")}
 function autoBuild(budget,use){
-  // t = livello di prestazioni (1-10). Si vince per prestazioni complessive, non per prezzo,
-  // e processore e scheda video devono essere vicini di livello (niente i3 con una 5080).
+  // 1) la coppia processore + scheda video migliore, con tutto il resto adeguato al loro livello
+  // 2) i soldi che avanzano migliorano gli altri pezzi, partendo da dove rendono di più
   var avail=budget-ASSEMBLY_FEE,best=null,bs=-1e9;
-  var W={gaming:{g:1,c:.6,r:.5,s:.3},work:{g:.3,c:1,r:.8,s:.4},bal:{g:.8,c:.8,r:.5,s:.3}}[use];
+  var W={gaming:{g:1.4,c:.6,r:.5},work:{g:.3,c:1,r:.8},bal:{g:.8,c:.8,r:.5}}[use];
   var minR=use==="work"?32:16,maxR=use==="work"?96:32,minS=avail>1000?1000:500;
-  var G=list("gpu"),P=list("psu"),K=list("cool"),M=list("mb"),R=list("ram"),CS=list("case");
+  var G=list("gpu"),P=list("psu"),K=list("cool"),M=list("mb").filter(function(x){return x.it.f!=="ITX"}),R=list("ram"),CS=list("case");
   var S=list("ssd").filter(function(x){return x.it.n.indexOf("HDD")<0&&cap(x.it.n)>=minS});
-  var rScore=function(c){return c<=16?1:c<=32?2:c<=64?3:3.2},sScore=function(c){return c<1000?0:c<2000?1:c<4000?2:2.5};
+  var rScore=function(c){return c<=16?1:c<=32?2:c<=64?3:3.2};
+  var sd=cheapest(S,function(){return true});if(!sd)return null;
   list("cpu").forEach(function(c){
-    var co=cheapest(K,function(x){return x.w>=c.it.w*1.2});if(!co)return;
-    R.forEach(function(r){
-      var rc=cap(r.it.n);if(rc<minR||rc>maxR)return;
-      var m=cheapest(M,function(x){return x.sock===c.it.sock&&x.ram===r.it.ram&&(c.it.w<120||x.q>=2)});if(!m)return;
-      var cs=cheapest(CS,function(x){return SZ[x.f]>=SZ[m.it.f]});if(!cs)return;
-      G.forEach(function(g){
-        var d=g.it.t-c.it.t;
-        if(use==="work"?d>1:(d>2||d<-2))return;
-        var need=Math.round((c.it.w+g.it.w+100)*1.3/50)*50;
-        var pu=cheapest(P,function(x){return x.w>=need});if(!pu)return;
-        S.forEach(function(sd){
-          var tot=c.it.p+m.it.p+r.it.p+g.it.p+pu.it.p+co.it.p+sd.it.p+cs.it.p;
-          if(tot>avail)return;
-          var sc=W.g*g.it.t+W.c*c.it.t+W.r*rScore(rc)+W.s*sScore(cap(sd.it.n))-tot/10000;
-          if(sc>bs){bs=sc;best={cpu:c.i,mb:m.i,ram:r.i,gpu:g.i,psu:pu.i,cool:co.i,ssd:sd.i,case:cs.i}}
-        })})})});
-  return best;
+    var lc=livCpu(c.it,use);
+    G.forEach(function(g){
+      var d=g.it.t-lc;if(use==="work"?d>1:(d>2||d<-2.5))return;
+      var pu=cheapest(P,function(x){return psuOk(x,c.it,g.it)});if(!pu)return;
+      R.forEach(function(r){
+        var rc=cap(r.it.n);if(rc<(g.it.t>=7?32:minR)||rc>maxR)return;
+        var m=cheapest(M,function(x){return x.ram===r.it.ram&&mbOk(x,c.it,g.it)});if(!m)return;
+        var cs=cheapest(CS,function(x){return caseOk(x,m.it,g.it)});if(!cs)return;
+        var co=cheapest(K,function(x){return coolOk(x,c.it)&&stanno(x,cs.it)});if(!co)return;
+        var tot=c.it.p+m.it.p+r.it.p+g.it.p+pu.it.p+co.it.p+sd.it.p+cs.it.p;if(tot>avail)return;
+        var sc=W.g*g.it.t+W.c*lc+W.r*rScore(rc)-tot/10000;
+        if(sc>bs){bs=sc;best={cpu:c,mb:m,ram:r,gpu:g,psu:pu,cool:co,ssd:sd,"case":cs}}
+      })})});
+  if(!best)return null;
+  var B=best,cpu=B.cpu.it,gpu=B.gpu.it,need=wattServe(cpu,gpu);
+  var spesa=function(){var t=0;for(var k in B)t+=B[k].it.p;return t};
+  // qualità di un pezzo; parte = quota massima del budget che ha senso spenderci
+  var Q={
+    psu:function(x){return effPsu(x)+Math.min(1,Math.max(0,x.w-need)/150)},
+    cool:function(x){return isAio(x)?3+(mmAio(x)-240)/200+(/premium/.test(x.n)?.5:0):x.w>=230?2.4:x.w>=200?2:1},
+    mb:function(x){return (x.q||1)+(/X870|B850|Z890/.test(x.n)?.4:0)},
+    ram:function(x){var c=cap(x.n),v=+(/DDR\d (\d+)/.exec(x.n)||[0,0])[1];return (c<=16?1:c<=32?2.5:c<=64?(use==="work"?4.5:3.3):(use==="work"?5.5:3.4))+(v>=6000||v===3600?.2:0)},
+    ssd:function(x){var c=cap(x.n);return (c<1000?0:c<2000?1:c<4000?2:2.7)+(/Gen5/.test(x.n)?1.2:/alte prestazioni/.test(x.n)?1:/Gen4/.test(x.n)?.6:/NVMe/.test(x.n)?.4:0)},
+    "case":function(x){return Math.min(x.p,230)/100}};
+  var parte={psu:.08,cool:.08,"case":.08,mb:.12,ssd:.12,ram:use==="work"?.35:.25};
+  var L={psu:P,cool:K,mb:M,ram:R,ssd:S,"case":CS};
+  var va={
+    psu:function(x){return psuOk(x,cpu,gpu)},
+    cool:function(x){return coolOk(x,cpu)&&stanno(x,B["case"].it)},
+    mb:function(x){return x.ram===B.ram.it.ram&&mbOk(x,cpu,gpu)&&SZ[x.f]<=SZ[B["case"].it.f]},
+    ram:function(x){return x.ram===B.mb.it.ram},
+    ssd:function(){return true},
+    "case":function(x){return caseOk(x,B.mb.it,gpu)&&stanno(B.cool.it,x)}};
+  for(var giro=0;giro<40;giro++){
+    var resto=avail-spesa(),top=null,tr=0;
+    Object.keys(L).forEach(function(k){var ora=B[k].it;L[k].forEach(function(x){
+      var dq=Q[k](x.it)-Q[k](ora),dp=x.it.p-ora.p;
+      if(dq<=.05||dp>resto||x.it.p>budget*parte[k]||!va[k](x.it))return;
+      var v=dq/Math.max(dp,1);if(v>tr){tr=v;top={k:k,x:x}}})});
+    if(!top)break;B[top.k]=top.x}
+  var o={};for(var k in B)o[k]=B[k].i;
+  return o;
 }
+// Se avanzano soldi, spiega perché invece di gonfiare la build
+function notaAuto(budget){
+  var resto=budget-buildTotal(),g=item("gpu"),t="";
+  if(g&&resto>budget*.1){var su=cheapest(list("gpu"),function(x){return x.t>g.t});
+    t="Restano "+EUR(resto)+" del tuo budget. "+(su?"Il salto successivo sarebbe la "+su.it.n+", che oggi da sola costa "+EUR(su.it.p)+": non ci sta con il resto della build.":"Hai già la scheda video più potente del listino.")}
+  var e=document.getElementById("autonote");e.textContent=t;e.hidden=!t}
 document.getElementById("bud").addEventListener("input",function(){document.getElementById("budv").textContent=EUR(+this.value)});
 document.getElementById("budv").textContent=EUR(1200);
 document.getElementById("auto").onclick=function(){
   var b=autoBuild(+document.getElementById("bud").value,document.getElementById("use").value);
   if(!b){var mn=0;for(var b2=+document.getElementById("bud").value+50;b2<=6000;b2+=50){if(autoBuild(b2,document.getElementById("use").value)){mn=b2;break}}toast(mn?"Con i prezzi di oggi servono almeno "+EUR(mn)+" per questo uso":"Budget troppo basso per i prezzi di oggi");return}
-  sel=b;render();toast("Build creata: puoi cambiare ogni pezzo");
+  sel=b;render();notaAuto(+document.getElementById("bud").value);toast("Build creata: puoi cambiare ogni pezzo");
   document.getElementById("rows").scrollIntoView({behavior:"smooth",block:"start"});
 };
 function applyPrices(rows,when){
