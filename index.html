@@ -175,6 +175,24 @@ a.btn{text-decoration:none;display:inline-block}
 @media(max-width:560px){.hbig{flex-direction:column-reverse;align-items:stretch}.hart{width:70%;align-self:center}}
 .src{display:block;color:var(--mut);font-size:12px;margin-top:2px}.src.ind{color:var(--wa)}
 @media(max-width:520px){.row{grid-template-columns:1fr auto}.cat{grid-column:1/-1;margin-bottom:-6px}.price{display:none}}
+
+/* Telefono */
+#fltb{display:none}
+@media(max-width:800px){#fltb{display:inline-block;margin-left:auto}#flt{display:none}#flt.on{display:block}}
+@media(max-width:700px){
+ .promo{font-size:12px;padding:4px 10px}
+ .hd{position:static}
+ .hdin{padding:8px 12px;gap:8px}
+ .cartb{padding:6px 10px;font-size:13px}
+ .cn{scrollbar-width:none;padding:0 6px}.cn::-webkit-scrollbar{display:none}
+ .cn a{padding:9px 11px;font-size:13px}.cn a.bl{margin-left:0}
+ .wrap{padding:14px 12px 96px}
+ .hbig{padding:20px;min-height:0}
+ .tb{flex-wrap:wrap}
+ .pc .pf .btn{min-height:44px}
+ .bar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){.hd .brand span{display:none}}
 </style>
 </head>
 <body>
@@ -221,7 +239,7 @@ a.btn{text-decoration:none;display:inline-block}
 <section id="v-list" class="wrap" hidden>
   <div class="bc"><a href="#home">Home</a> › <span id="bcn"></span></div>
   <h1 id="ltitle" style="max-width:none;font-size:28px;margin:0"></h1>
-  <div class="tb"><span id="lcnt" class="note"></span><select id="lsort" aria-label="Ordina"><option value="def">Consigliati</option><option value="asc">Prezzo crescente</option><option value="desc">Prezzo decrescente</option></select></div>
+  <div class="tb"><span id="lcnt" class="note"></span><button class="btn" id="fltb" aria-expanded="false" aria-controls="flt">Filtri</button><select id="lsort" aria-label="Ordina"><option value="def">Consigliati</option><option value="asc">Prezzo crescente</option><option value="desc">Prezzo decrescente</option></select></div>
   <div class="lay"><aside id="flt"></aside><div class="rl" id="lres"></div></div>
 </section>
 <section id="v-cart" class="wrap" hidden>
@@ -586,6 +604,7 @@ function loadFile(){try{fetch("prezzi.json?"+Date.now(),{cache:"no-store"}).then
   applyReal();
   render();
 }).catch(function(){})}catch(e){}}
+(function(){var b=document.getElementById("fltb"),f=document.getElementById("flt");if(b&&f)b.addEventListener("click",function(){var on=f.classList.toggle("on");b.setAttribute("aria-expanded",on);b.textContent=on?"Chiudi filtri":"Filtri"})})();
 function loadPrices(){
   var u=document.getElementById("upd");if(u&&realDate())u.textContent="Prezzi reali presi da "+(PREZZI_REALI.fonte||"idealo.it")+" il "+realDate()+" (miglior prezzo trovato).";
   if(!(SB_URL&&SB_KEY)){loadFile();return}
