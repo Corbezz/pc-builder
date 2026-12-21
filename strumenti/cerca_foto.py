@@ -4,7 +4,7 @@ Legge solo i metadati pubblici della pagina (og:image, twitter:image, JSON-LD
 "image"). Se un sito rifiuta la richiesta, il prodotto viene saltato.
 Le foto candidate finiscono in foto_candidati/ per essere scelte a mano.
 """
-import io, json, re, sys
+import io, json, re, sys, time
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -14,6 +14,7 @@ from PIL import Image
 PAGINE = json.loads(Path(__file__).with_name("pagine_foto.json").read_text())
 OUT = Path("foto_candidati")
 OUT.mkdir(exist_ok=True)
+PAUSA = 12
 UA = {"User-Agent": "Mozilla/5.0 (compatible; pc-builder-foto/1.0; +https://github.com/Corbezz/pc-builder)",
       "Accept-Language": "it,en;q=0.8"}
 
@@ -59,8 +60,16 @@ for nome, pagine in PAGINE.items():
             else:
                 if "|" in pagina:
                     pagina, parola = pagina.split("|", 1)
+                time.sleep(PAUSA)  # una richiesta ogni tanto, per non pesare sul sito
                 r = requests.get(pagina, headers=UA, timeout=60)
+                if r.status_code == 429:  # il sito chiede di rallentare: aspetto quanto dice e riprovo una volta
+                    attesa = int(r.headers.get("Retry-After", "90") or 90)
+                    print(f"429, aspetto {attesa}s")
+                    time.sleep(min(attesa, 300))
+                    r = requests.get(pagina, headers=UA, timeout=60)
                 print(f"{r.status_code} {pagina}")
+                if r.status_code == 200 and not (OUT / "esempio.html").exists():
+                    (OUT / "esempio.html").write_text(r.text)
                 if r.status_code != 200:
                     continue
                 lista = immagini(r.text, r.url)
