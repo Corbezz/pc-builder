@@ -14,7 +14,7 @@ from PIL import Image
 PAGINE = json.loads(Path(__file__).with_name("pagine_foto.json").read_text())
 OUT = Path("foto_candidati")
 OUT.mkdir(exist_ok=True)
-PAUSA = 12
+PAUSA = 25
 UA = {"User-Agent": "Mozilla/5.0 (compatible; pc-builder-foto/1.0; +https://github.com/Corbezz/pc-builder)",
       "Accept-Language": "it,en;q=0.8"}
 
@@ -68,8 +68,10 @@ for nome, pagine in PAGINE.items():
                     time.sleep(min(attesa, 300))
                     r = requests.get(pagina, headers=UA, timeout=60)
                 print(f"{r.status_code} {pagina}")
-                if r.status_code == 200 and not (OUT / "esempio.html").exists():
-                    (OUT / "esempio.html").write_text(r.text)
+                if r.status_code == 200:  # copia della pagina per leggere il prezzo con calma
+                    (OUT / "pagine").mkdir(exist_ok=True)
+                    import gzip
+                    (OUT / "pagine" / (slug(nome) + "_" + str(len(list((OUT / "pagine").glob(slug(nome) + "_*")))) + ".html.gz")).write_bytes(gzip.compress(r.content))
                 if r.status_code != 200:
                     continue
                 lista = immagini(r.text, r.url)
