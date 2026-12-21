@@ -1,45 +1,33 @@
-# PC Builder con prezzi reali
+# PC Builder
 
-## Cosa c'è
-- `index.html`: la pagina. I prezzi reali sono già dentro (presi da idealo.it il 20/12/2026).
-- `scraper_prezzi.py`: aggiorna i prezzi e li riscrive dentro `index.html`.
-- `prodotti.json`: per ogni pezzo del catalogo, cosa cercare su idealo (`cerca`), le parole che il titolo deve contenere (`parole`) e un prezzo di riferimento (`rif`) per scartare risultati assurdi.
-- `prezzi.json`: l'ultimo risultato dello scraper.
-- `scraper_browser.js`: stessa cosa ma da incollare nella console del browser, se idealo blocca lo script Python.
+Configuratore di PC con prezzi reali. Il cliente sceglie i pezzi (o li fa scegliere dal budget), poi ti manda la build.
 
-## Aggiornare i prezzi
-```
-pip install requests beautifulsoup4
-python scraper_prezzi.py
-```
-Tieni tutti i file nella stessa cartella. Ci mette 3-4 minuti (aspetta un po' tra una richiesta e l'altra per non stressare il sito).
-I pezzi non trovati tengono il prezzo di prima e sulla pagina compaiono come "Prezzo indicativo".
+## Come si apre
+- **Sito:** https://corbezz.github.io/pc-builder/ (serve GitHub Pages attivo: Settings → Pages → branch `main`, cartella `/ (root)`).
+- **Telefono (Android/iPhone):** apri il sito in Chrome/Safari → menu → **Installa app** / **Aggiungi a schermata Home**. Si apre a schermo intero come un'app e funziona anche offline.
+- **Windows:** `download/PCBuilder.exe`. Doppio clic: si apre in una finestra sua (usa Edge o Chrome). Windows potrebbe dire "PC protetto": premi *Ulteriori informazioni* → *Esegui comunque* (l'exe non è firmato).
+- **File singolo:** `index.html` si apre anche da solo, nel browser, senza internet (con i prezzi dell'ultimo aggiornamento che contiene).
 
-Per provarne uno solo: `python scraper_prezzi.py --solo "AIO 240 mm"`
+In tutti i casi, se c'è internet, la pagina scarica da sola i prezzi più recenti da questo repository (`prezzi.json`).
 
-## Se idealo blocca lo script
-1. Apri https://www.idealo.it nel browser, F12 → Console
-2. Incolla `scraper_browser.js` e premi Invio, aspetta che scarichi `prezzi.json`
-3. Metti `prezzi.json` accanto a `index.html` e lancia `python scraper_prezzi.py --solo-html`
-
-## Aggiungere o cambiare un prodotto
-Aggiungi una riga in `prodotti.json` con lo stesso nome usato nella pagina (`n:` nel catalogo).
-Le parole con `~` davanti possono stare anche dentro un'altra parola (es. `~6000` trova "DDR5-6000"),
-quelle con `-` davanti escludono il risultato (es. `-b760m`).
-
-## Nota
-Se nel progetto Supabase hai già dei prezzi, quelli reali dello scraper hanno la precedenza.
-
-## Aggiornamento automatico (API ufficiale eBay)
-idealo blocca i programmi automatici, quindi i prezzi automatici arrivano dall'API ufficiale di eBay.it
-(annunci nuovi a prezzo fisso, venditori con almeno 50 feedback e 97% positivi, spedizione inclusa).
-Ogni mattina alle 6 GitHub lancia `prezzi_ebay.py`, salva `prezzi.json` e il sito si aggiorna da solo.
+## Prezzi automatici (API ufficiale eBay)
+Ogni mattina alle 6 GitHub lancia `prezzi_ebay.py`: cerca su eBay.it gli annunci nuovi a prezzo fisso, solo da venditori con almeno 50 feedback e 97% positivi,
+e prende il prezzo più basso spedizione inclusa. Poi salva `prezzi.json` e aggiorna `index.html`.
+(idealo.it blocca i programmi automatici, quindi non si usa più: i prezzi di partenza del 20/12/2026 vengono da lì.)
 
 Da fare una volta sola:
-1. Crea un account gratis su https://developer.ebay.com e crea una "Application" (keyset **Production**).
-2. Copia **App ID (Client ID)** e **Cert ID (Client Secret)**.
-3. Su GitHub: repository → Settings → Secrets and variables → Actions → New repository secret:
-   `EBAY_CLIENT_ID` e `EBAY_CLIENT_SECRET`.
-4. Actions → "Aggiorna prezzi (eBay)" → Run workflow per provarlo subito.
+1. Account gratis su https://developer.ebay.com → crea una "Application" → keyset **Production** → copia **App ID** e **Cert ID**.
+2. Repository → Settings → Secrets and variables → Actions → New repository secret: `EBAY_CLIENT_ID` e `EBAY_CLIENT_SECRET`.
+3. Actions → **"Aggiorna prezzi (eBay)"** → Run workflow.
+Senza chiavi il workflow non fa niente (avviso giallo, non errore) e il sito tiene i prezzi di prima.
 
-Prova dal tuo PC: imposta le due variabili d'ambiente e lancia `python prezzi_ebay.py --solo "AIO 240 mm"`.
+Attenzione: nella lista Actions ci sono anche giri vecchi falliti (i tentativi con idealo). Il tasto **Re-run** su quelli rifà la versione vecchia: non usarlo.
+
+## File
+- `index.html` la pagina · `manifest.webmanifest`, `sw.js`, `icone/` per installarla come app
+- `prodotti.json` cosa cercare per ogni pezzo (`cerca`), parole che il titolo deve contenere (`parole`), prezzo di riferimento (`rif`)
+- `prezzi.json` ultimi prezzi trovati · `prezzi_ebay.py` aggiornamento · `comune.py` regole di riconoscimento
+- `app-windows/` sorgente dell'exe (Go). Ricompilare: `go-winres make` e `GOOS=windows go build -ldflags "-H windowsgui" -o PCBuilder.exe`
+
+## Da sistemare a mano
+In `index.html` c'è `OWNER_EMAIL="tuaemail@esempio.it"`: se Supabase non risponde, le richieste partono come email verso quell'indirizzo. Mettici la tua email.

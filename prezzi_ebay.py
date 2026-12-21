@@ -3,7 +3,7 @@
 Aggiorna i prezzi del PC Builder con l'API ufficiale di eBay (Browse API, eBay.it).
 
 Per ogni componente di prodotti.json cerca su eBay.it gli annunci NUOVI a prezzo fisso,
-tiene quelli che corrispondono davvero al modello (stesse regole di scraper_prezzi.py),
+tiene quelli che corrispondono davvero al modello (regole in comune.py),
 scarta i venditori con pochi feedback e prende il prezzo più basso spedizione inclusa.
 Poi scrive prezzi.json e aggiorna index.html.
 
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import requests
 
-from scraper_prezzi import corrisponde, scrivi_html
+from comune import corrisponde, scrivi_html
 
 QUI = Path(__file__).resolve().parent
 TOKEN_URL = "https://api.ebay.com/identity/v1/oauth2/token"
@@ -91,7 +91,7 @@ def cerca(sess, tok, nome, cfg):
         img = (it.get("image") or {}).get("imageUrl", "")
         migliori.append({"p": round(totale, 2), "modello": titolo,
                          "img": img if img.startswith("https://") else "",
-                         "url": it.get("itemWebUrl", "")})
+                         "url": it.get("itemWebUrl", ""), "fonte": "eBay.it"})
     if not migliori:
         return None
     return min(migliori, key=lambda x: x["p"])
@@ -107,7 +107,9 @@ def main():
 
     cid, sec = os.environ.get("EBAY_CLIENT_ID"), os.environ.get("EBAY_CLIENT_SECRET")
     if not cid or not sec:
-        sys.exit("Mancano EBAY_CLIENT_ID e EBAY_CLIENT_SECRET (vedi LEGGIMI.md)")
+        # Senza chiavi non è un errore: il sito resta con i prezzi di prima.
+        print("::warning::Mancano le chiavi eBay (EBAY_CLIENT_ID e EBAY_CLIENT_SECRET): prezzi non aggiornati. Vedi LEGGIMI.md")
+        return
 
     prodotti = json.loads(a.prodotti.read_text(encoding="utf-8"))
     if a.solo:
