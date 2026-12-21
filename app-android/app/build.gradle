@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'it.corbezz.pcbuilder'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'it.corbezz.pcbuilder'
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName '1.0'
+    }
+    def ks = file(System.getenv('APK_KEYSTORE_FILE') ?: 'nessuno.jks')
+    signingConfigs {
+        fissa {
+            if (ks.exists()) {
+                storeFile ks
+                storePassword System.getenv('APK_PASSWORD')
+                keyAlias 'pcbuilder'
+                keyPassword System.getenv('APK_PASSWORD')
+            }
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig ks.exists() ? signingConfigs.fissa : signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

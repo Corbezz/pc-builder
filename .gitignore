@@ -1,2 +1,5 @@
 __pycache__/
 aggiornamento.log
+app-android/app/build/
+app-android/.gradle/
+app-android/app/src/main/assets/
