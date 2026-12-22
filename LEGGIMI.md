@@ -12,7 +12,7 @@ In tutti i casi, se c'è internet, la pagina scarica da sola i prezzi più recen
 
 ## Prezzi automatici (API ufficiale eBay)
 Ogni mattina alle 6 GitHub lancia `prezzi_ebay.py`. Per ogni pezzo cerca annunci nuovi a prezzo fisso, solo da venditori con almeno 50 feedback e 97% positivi,
-e prende il prezzo più basso spedizione inclusa. Ordine dei negozi: **eBay.it → eBay.de → eBay.fr → eBay.es** (solo offerte che spediscono in Italia).
+e prende il prezzo più basso spedizione inclusa. Il prezzo eBay si affianca a quello di idealo o Geizhals: il sito mostra il più basso e indica anche l'altro. Ordine dei negozi eBay: **eBay.it → eBay.de → eBay.fr → eBay.es** (solo offerte che spediscono in Italia).
 Se non lo trova da nessuna parte tiene l'ultimo prezzo trovato, con negozio e data. Sulla pagina ogni prodotto mostra venditore, sito e link all'offerta.
 Poi salva `prezzi.json` e aggiorna `index.html`.
 (idealo.it blocca i programmi automatici, quindi non si usa più: i prezzi di partenza del 20/12/2026 vengono da lì.)

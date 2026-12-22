@@ -10,7 +10,9 @@ VARIANTI = {"ti", "xt", "xtx", "super", "gre", "plus", "pro", "max", "ii", "evo"
 ESCLUDI = {"pc", "notebook", "laptop", "computer", "bundle", "barebone", "workstation",
            "waterblock", "eisblock", "backplate", "riser", "cavo", "cable", "bracket", "staffa",
            "adattatore", "adapter", "mounting", "ricondizionato", "usato", "refurbished",
-           "sodimm", "filtro", "compatibile", "phs"}
+           "sodimm", "filtro", "compatibile", "phs",
+           # annunci della sola scatola o di pezzi guasti
+           "scatola", "vuota", "vuoto", "leer", "leerkarton", "empty", "vide", "vacia", "defekt", "difettoso", "guasto", "ricambi"}
 CATEGORIE = ["ssd", "hdd", "ryzen", "core", "geforce", "radeon", "ddr4", "ddr5", "windows"]
 
 
@@ -21,12 +23,16 @@ def norm(s: str) -> str:
 
 
 def corrisponde(titolo: str, parole: str) -> bool:
-    """Stesse regole della versione browser: tutte le parole devono esserci."""
+    """Tutte le parole devono esserci nel titolo.
+    "~parola" basta che compaia dentro un'altra, "-parola" non deve esserci,
+    "+parola" è ammessa anche se di solito viene scartata (es. "mouse per PC")."""
     n = norm(titolo)
     tk = set(n.split())
     pw = parole.split()
     neg = [p[1:] for p in pw if p.startswith("-")]
     pw = [p for p in pw if not p.startswith("-")]
+    ammesse = {p[1:] for p in pw if p.startswith("+")}
+    pw = [p for p in pw if not p.startswith("+")]
     ps = {p.lstrip("~") for p in pw}
     if any(x in tk for x in neg):
         return False
@@ -36,9 +42,9 @@ def corrisponde(titolo: str, parole: str) -> bool:
                 return False
         elif p not in tk:
             return False
-    if any(v in tk and v not in ps for v in VARIANTI):
+    if any(v in tk and v not in ps | ammesse for v in VARIANTI):
         return False
-    if tk & ESCLUDI:
+    if (tk & ESCLUDI) - ps - ammesse:
         return False
     if "ddr4" not in ps and "ddr5" not in ps and ({"ddr4", "ddr5"} & tk):
         return False
